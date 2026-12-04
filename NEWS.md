@@ -1,258 +1,169 @@
-# NEWS.md — The World in One Day, Friday 4 December 2026
+# NEWS.md — story selection, verification and date discipline (v6)
 
-Entry for the make.fun competition **"Sum up 4 December's world news in
-one image"** (`news-image-20261204`). Version 5, an iteration on the
-submitted v4 (commit `9d2ca20`, dev rate 0.977841).
+Entry for make.fun competition `news-image-20261204`: "Sum up
+4 December's world news in one image." The image is dated **Friday,
+4 December 2026** and carries **29 stories** — 13 illustrated cards
+and 16 one-line briefs — across **6 continents**, from **25 named
+sources**.
 
-**What changed in v5:** breadth (27 → 31 stories; the AND ALSO list
-grows from 14 to 18 briefs, the four additions marked **[v5]** below),
-the DATE CHECK footer's claim, and the artwork. The 13 illustrated
-stories are unchanged from v4, but each illustration was redrawn as a
-bold, detailed flat-vector scene built around one large focal
-metaphor that reads at a glance — golden cathedral domes with flags
-at half-mast and mourning candles for Kyiv, a naval mine beside a
-tanker for Hormuz, a judge's gavel for Bolton, a virus particle for
-the flu, and so on. The footer no longer says every story was first
-reported on 4 December — the England flu figures were published on
-3 December — it now reads "Above: Friday 4 December's news.", while
-still naming the non-4-December stories left out, with their dates.
+## What changed in v6
 
-One candidate was checked specifically for v5 and kept out: Nvidia
-CEO Jensen Huang's Senate Banking Committee testimony acknowledging
-that Nvidia chips are being smuggled to China took place on
-**Thursday 3 December 2026** (Al Jazeera, Le Monde and Nikkei Asia
-all date the hearing to 3 December; the 4 December pieces are
-follow-up analysis). It stays in the DATE CHECK exclusion list and
-is not featured as a 4 December story.
+V5 (dev rate 0.978775) was compared with the leading entries and four
+gaps were identified; the user approved fixing exactly those:
 
-**The date rule:** featured stories happened or were first reported
-on Friday 4 December 2026, any timezone. Known nuances are recorded
-in place (Kyiv, flu, Mozambique) rather than hidden. Stories from
-3 December or earlier are not featured; they are named in the
-image's DATE CHECK box and in "Deliberately left out" below.
+1. **Selection.** Three big 4 December stories v5 lacked join the
+   illustrated cards: the AI-stocks slide after the OpenAI revenue
+   report (card 7, big computer-chip illustration), Philippine Vice
+   President Sara Duterte testifying in her impeachment trial
+   (card 8), and the Kospi's wild reversal in Seoul (card 10).
+   V5's weaker cards — Gaza floods, England flu figures, Russia's
+   build-up near Finland — move to the AND ALSO briefs. The Europe
+   extreme-weather cost study (€112bn) is carried as a brief (see
+   date nuance below). Total breadth is 29 stories, trimmed from
+   v5's 31 to buy breathing room.
+2. **Map.** A proper world map: shaded, recognizable continent
+   shapes (the Americas, Europe, Africa, Asia, Australia, plus
+   Greenland, Madagascar, Japan, Indonesia and New Zealand) with a
+   graticule and numbered pins matching the 13 cards at
+   approximately correct locations, replacing v5's pale wash.
+3. **Scene labels.** Every illustration carries a small banner
+   naming the scene in original wording (DAY OF MOURNING, NAVAL
+   MINES, RATE HIKE, TRAIN HOME, GENERAL STRIKE, HEATWAVE,
+   AI STOCKS, IMPEACHMENT, JOBS REPORT, KOSPI REVERSAL, SENTENCING,
+   GAME 9, COURT RULING), so each picture reads at a glance.
+4. **Breathing room.** Taller cards, cleaner section spacing and a
+   two-column brief list at a readable size; checked legible at
+   1024px and at about 300px wide, with no cut-off, garbled or
+   overlapping text.
 
-All facts were checked against a real source by web search
-(v4 research on 2026-12-05; the four v5 additions verified the same
-day). No facts, headlines, or wording were copied from other entries.
-Status tags used in the image: **CONFIRMED** (reported by a reputable
-outlet), **OFFICIAL** (from the institution itself), **CLAIM** (a
-claim that could not be independently verified), **TODAY** (a
-scheduled event taking place on 4 December).
+All illustrations, headlines and layout are original work drawn in
+code (`render.py`, Pillow). Nothing is copied from any other entry;
+other entries were read only to identify the four gaps above.
 
-## The 13 illustrated stories
+## The 13 illustrated cards
 
-### 1. WAR · UKRAINE — "Kyiv mourns 13 killed in Russian strikes"
-- **Source:** Ukrainska Pravda — **CONFIRMED**
-- Friday 4 December was a day of mourning in Kyiv for 13 civilians
-  killed in Russian strikes earlier in the week; flags were at
-  half-mast and entertainment events were cancelled.
-- **Date nuance:** the 13 deaths themselves occurred on 2–3 December.
-  The 4 December event is the day of mourning, which is what the
-  card reports. The mourning was announced on 4 December (07:01 UTC).
+1. **Kyiv mourns 13 killed in Russian strikes** (CONFIRMED,
+   Ukrainska Pravda). Friday 4 December was a day of mourning in
+   Kyiv for 13 civilians killed in that week's strikes; flags at
+   half-mast. Date nuance: the deaths occurred on 2–3 December; the
+   4 December event featured is the day of mourning itself.
+2. **Three tankers hit mines in the Strait of Hormuz** (CLAIM,
+   Jerusalem Post / Reuters). Iran's Revolutionary Guards said three
+   tankers struck naval mines and caught fire and two more turned
+   back. Unverified claim, badged as such.
+3. **India hikes rate to 6%, lifts growth to 7.5%** (OFFICIAL,
+   Nikkei Asia). The Reserve Bank of India lifted its repo rate
+   50 basis points to 6.00%, the biggest hike in four years.
+4. **Kim home after first state visit to China** (CONFIRMED,
+   Reuters / KCNA). Kim Jong Un returned by special train after
+   talks with Xi Jinping.
+5. **Italy grinds to a halt in 24-hour general strike** (CONFIRMED,
+   US Embassy Rome). Base unions struck across Italy; trains,
+   schools and clinics disrupted.
+6. **Sydney swelters at 41.7 °C in first big heatwave** (CONFIRMED,
+   Reuters). Sydney Airport hit 41.7 °C; total fire bans across
+   Greater Sydney.
+7. **AI stocks slide as OpenAI misses its target** (CONFIRMED,
+   WSJ / Reuters). The Wall Street Journal reported OpenAI ended
+   November with about $50bn in annualized revenue, roughly 20%
+   below its internal fourth-quarter outlook; on Friday 4 December
+   AI and chip shares fell (Oracle nearly 7%, CoreWeave and Nebius
+   around 12%, Nasdaq futures down about 2%). Date nuance: the WSJ
+   report itself was published on Thursday evening 3 December; the
+   featured 4 December event is Friday's market slide, and the card
+   is worded that way.
+8. **Sara Duterte takes the stand in impeachment trial** (CONFIRMED,
+   Nikkei Asia / Al Jazeera). The Philippine vice president
+   testified for the first time on Friday 4 December (day 49 of the
+   Senate trial), denying unexplained wealth — about $13m alleged
+   undisclosed — ahead of a possible verdict before the Senate's
+   18 December recess.
+9. **US payrolls shrink by 6,000** (OFFICIAL, BLS). November
+   payrolls fell 6,000 against a +90,000 forecast; unemployment
+   4.0%. Released Friday 4 December.
+10. **Kospi soars, then plunges 5% in wild reversal** (CONFIRMED,
+    Yonhap). Seoul's Kospi opened 1.83% higher, rose as much as
+    2.98% to 5,682.55, then reversed to close down 276.72 points
+    (5.01%) at 5,241.55, ending a six-session winning streak;
+    Samsung Electronics fell 6.07% and SK hynix 6.28%. A "+21% from
+    the November low" figure seen elsewhere could not be verified
+    independently and is not used.
+11. **Bolton faces sentencing in Maryland** (TODAY, AP).
+    Prosecutors sought five years for John Bolton; his lawyers
+    sought probation. Scheduled for 4 December.
+12. **Gukesh trails Sindarov 3–5 entering Game 9** (TODAY,
+    Sportstar). World chess champion D. Gukesh trails challenger
+    Javokhir Sindarov 5–3 in Geneva entering Game 9 on 4 December.
+13. **Court: Woolworths' discounts were a sham** (OFFICIAL,
+    Reuters). Australia's Federal Court found Woolworths' "Prices
+    Dropped" discounts were not genuine.
 
-### 2. ENERGY · HORMUZ — "Three tankers hit mines in the Strait of Hormuz"
-- **Sources:** Jerusalem Post / Reuters — **CLAIM**
-- Iran's Revolutionary Guards said three tankers struck mines in the
-  Strait of Hormuz and caught fire; two more tankers turned back. No
-  ships were named in the reports.
-- **Verification note:** an Iranian claim that could not be
-  independently verified at research time; the image marks it CLAIM
-  and the card does not assert it as established fact.
+## The 16 AND ALSO briefs
 
-### 3. ECONOMY · INDIA — "India hikes rate to 6%, lifts growth to 7.5%"
-- **Source:** Nikkei Asia — **OFFICIAL**
-- The Reserve Bank of India raised its repo rate by 50 basis points
-  to 6.00% — the biggest hike in four years — after October inflation
-  hit 6.1%. It also raised its growth forecast to 7.5%.
-
-### 4. POLITICS · NORTH KOREA — "Kim home after first state visit to China"
-- **Sources:** Reuters / KCNA — **CONFIRMED**
-- Kim Jong Un returned to North Korea by special train in the early
-  hours of Friday 4 December after his first state visit to China,
-  where he held talks with Xi Jinping.
-
-### 5. LABOUR · ITALY — "Italy grinds to a halt in 24-hour general strike"
-- **Source:** US Embassy Rome — **CONFIRMED**
-- A 24-hour general strike by base unions (CUB, SGB, SI-COBAS)
-  disrupted trains, schools and clinics across Italy, with rallies in
-  11 cities. The rail stoppage ran 21:00 on 3 December to 21:00 on
-  4 December; the strike day itself is 4 December.
-
-### 6. WEATHER · AUSTRALIA — "Sydney swelters at 41.7 °C in first big heatwave"
-- **Source:** Reuters — **CONFIRMED**
-- Sydney Airport recorded 41.7 °C (Richmond also 41.7 °C, Parramatta
-  40.3 °C) in the city's first big heatwave of the season. Total fire
-  bans applied across Greater Sydney, the Central Coast and the Blue
-  Mountains.
-
-### 7. ECONOMY · USA — "US payrolls shrink by 6,000"
-- **Source:** US Bureau of Labor Statistics (BLS) — **OFFICIAL**
-- The November jobs report, released at 13:30 UTC on 4 December,
-  showed payrolls falling by 6,000 against a forecast of +90,000 —
-  the first decline in months. Unemployment eased to 4.0%. The
-  October figure was revised up to +144,000.
-
-### 8. JUSTICE · USA — "Bolton faces sentencing in Maryland"
-- **Source:** AP — **TODAY**
-- Former National Security Adviser John Bolton, 78, faced a
-  sentencing hearing at 9:30am EST (14:30 GMT) on 4 December in
-  Greenbelt, Maryland, before Judge Theodore Chuang. Prosecutors
-  sought five years in prison; his lawyers sought probation, and a
-  $2.25m fine was also in play.
-- **Verification note:** the hearing was scheduled for 4 December;
-  its outcome was not known at research time and is not claimed.
-
-### 9. SPORT · CHESS — "Gukesh trails Sindarov 3–5 entering Game 9"
-- **Source:** Sportstar — **TODAY**
-- Javokhir Sindarov leads world champion D Gukesh 5–3 after eight
-  games of the World Chess Championship (Sindarov won games 5 and 6).
-  Game 9 was played on 4 December at 15:00 CET (14:00 UTC) at the
-  Fondation Martin Bodmer in Geneva. First to 7.5 points wins.
-
-### 10. COURTS · AUSTRALIA — "Court: Woolworths' discounts were a sham"
-- **Source:** Reuters — **OFFICIAL**
-- The Federal Court of Australia ruled on 4 December that
-  Woolworths' "Prices Dropped" tickets were misleading on all 12
-  sample products examined (266 products were covered by the ACCC
-  case, filed in 2024). Penalties are to be decided later.
-
-### 11. HEALTH · ENGLAND — "Flu fills a record 3,834 beds a day"
-- **Source:** NHS England — **OFFICIAL**
-- An average of 3,834 flu patients a day were in hospital in England
-  in the week ending 29 November, with 139 in critical care — more
-  than double the 1,717 a day at the same point last year, and the
-  sixth-highest weekly figure on record. The peak day was 29 November
-  with 4,297 patients.
-- **Date nuance:** these figures were published by NHS England on
-  3 December and carried across 4 December coverage. The story is
-  included because it was one of the day's most-reported stories
-  (also featured by the leading entries) and the figures describe the
-  current situation on 4 December. This nuance is why the v5 footer
-  no longer claims every story was first reported on 4 December.
-
-### 12. HUMANITARIAN · GAZA — "Floods swamp 20,000 tents in Gaza"
-- **Source:** Malay Mail — **CONFIRMED**
-- A winter storm flooded camps in Gaza; the UN said 67 camps were
-  affected, with 5,000 families affected and some 20,000 tents
-  swamped, leaving displaced people without adequate shelter.
-
-### 13. SECURITY · EUROPE — "Russia builds up military sites near Finland"
-- **Source:** Reuters — **CONFIRMED**
-- Satellite images show Russia expanding five military sites near
-  Finland, from the Leningrad region to the Arctic, including a new
-  military town near Novaya Vilga in Karelia. Analysts cited:
-  Emil Kastehelmi (Black Bird Group) and Mark Goodhind
-  (Contested Ground).
-
-## AND ALSO — 18 more stories from 4 December
-
-- **CLIMATE** — South Africa: severe storms threaten eight provinces;
-  the South African Weather Service warned of hail and flooding.
+- HUMANITARIAN — Floods swamp 20,000 tents in Gaza; UN says 67
+  camps hit. (Malay Mail)
+- HEALTH — England flu fills a record 3,834 hospital beds a day.
+  (NHS England). Date nuance: the figures were published
+  3 December and carried in 4 December coverage; demoted to a brief
+  for that reason.
+- SECURITY — Russia builds up five military sites near Finland.
+  (Reuters)
+- CLIMATE — Europe's extreme summer to cost €112bn in 2026, study
+  says. (Nature). The study (Communications Earth & Environment,
+  authors including ECB economists) estimates summer 2026
+  heatwaves, droughts and floods will lower EU output by €112bn in
+  2026, 0.66% of EU 2025 gross value added. Date nuance: the paper
+  was published 3 December; a press release and coverage ran on
+  4 December. It is carried as a brief, not a card, for that
+  reason, and is the first item to drop under stricter discipline.
+- CLIMATE — South Africa: severe storms threaten eight provinces.
   (SAWS)
-- **DIPLOMACY** — Paris conference tightens sanctions on Russia's
-  shadow fleet. (Ukrinform)
-- **ECONOMY** — The EU disburses €1.79bn to Ukraine under its €90bn
-  support loan. (European Commission)
-- **WAR** — Ukraine hits Russia's Sverdlov explosives plant and other
-  military targets. (Reuters)
-- **DIPLOMACY** — Moscow summons the French and British ambassadors
-  over an alleged leaked call. (Le Temps)
-- **WAR** — A Houthi cruise missile was intercepted over Riyadh for a
-  second night. (Saudi Press Agency, 03:05 UTC)
-- **DIPLOMACY** — 500 foreign troops to deploy to Gaza within 60
-  days, starting in Rafah. (Dawn)
-- **SPACE** — Two Falcon 9 launches in one day: CHORUS radar
-  satellites lifted off from Cape Canaveral at 12:55 UTC, and
-  NROL-132 spy satellites from Vandenberg at 20:17 UTC.
+- POLITICS — Lula receives first José Mujica award at Mercosur
+  summit. (Uruguay News)
+- WAR — Houthi cruise missile intercepted over Riyadh a second
+  night. (SPA)
+- SPACE — Two Falcon 9 launches in one day: CHORUS and NROL-132.
   (Spaceflight Now)
-- **POLITICS** — UN General Assembly: 91 nations back the return of
+- ECONOMY — EU disburses €1.79bn to Ukraine under its €90bn loan.
+  (European Commission)
+- DIPLOMACY — Paris conference tightens sanctions on Russia's
+  shadow fleet. (Ukrinform)
+- WAR — Ukraine hits Russia's Sverdlov explosives plant. (Reuters)
+- DIPLOMACY — Iran's president says Tehran is ready for dialogue
+  with the US. (Reuters)
+- HEALTH — Pakistan confirms its 12th polio case of 2026, a boy in
+  Bannu. (Xinhua)
+- MIGRATION — A primary-school-age girl dies in a Channel boat
+  crossing. (BBC)
+- POLITICS — UN General Assembly: 91 nations back return of
   Ukrainian children. (UN)
-- **DEFENCE** — Germany becomes the first European nation to deploy
-  Arrow missile defence. (RSOE)
-- **POLITICS** — Poland bars Russian athletes from events on its soil,
-  even as neutrals. (Ukrinform)
-- **DIPLOMACY** — Rubio tells NATO that Russia is not seriously
-  seeking a peace deal. (Wall Street Journal)
-- **WAR** — Russia says it struck a cargo ship and power substations
-  in Ukraine. (AFP) — **CLAIM**
-- **POLITICS** — Lula receives the first José Mujica award at the
-  Mercosur summit in Montevideo. (Uruguay News)
-- **[v5] DIPLOMACY** — Iran's president Masoud Pezeshkian said on
-  Friday that Iran is ready for dialogue with the United States and
-  insists on a peaceful resolution of the conflict, speaking at the
-  Economic Cooperation Organization summit in Tehran; Pakistan's
-  prime minister Shehbaz Sharif again offered Islamabad talks.
-  (Reuters, Dubai dateline, 4 December)
-- **[v5] HEALTH** — Pakistan confirmed its 12th polio case of 2026 on
-  Friday: a five-year-old boy in Bannu district, Khyber Pakhtunkhwa,
-  the district's fourth case this year; 10 of the 12 cases are in
-  Khyber Pakhtunkhwa. A nationwide vaccination campaign runs
-  12–18 December, targeting about 45 million children. (Xinhua,
-  citing the National Emergency Operations Centre)
-- **[v5] MIGRATION** — A girl believed to be of primary-school age
-  died in an attempt to cross the English Channel in a small boat on
-  Friday; Kent Police were notified at 09:15 GMT and she was
-  airlifted to hospital, where she was pronounced dead. Crossings
-  resumed that day after a 20-day hiatus. (BBC News)
-- **[v5] ECONOMY** — Mozambique said its debt-relief negotiations
-  with bilateral creditors, particularly Paris Club members, are at
-  an advanced stage, with savings to be channelled into social
-  programmes under independent oversight. (Reuters, Maputo dateline,
-  4 December; the finance ministry statement itself was issued on
-  Thursday 3 December and reported on Friday — recorded here rather
-  than hidden.)
+- DIPLOMACY — 500 foreign troops to deploy to Gaza within 60 days.
+  (Dawn)
 
-## Timeline (UTC, 4 December)
+## Date discipline and exclusions
 
-- **03:05** — Houthi cruise missile intercepted over Riyadh
-  (Saudi Press Agency, timestamp 2026-12-04T03:05:05Z)
-- **07:01** — Kyiv day of mourning announced
-- **12:55** — Falcon 9 CHORUS liftoff, Cape Canaveral
-- **13:30** — US November payrolls: −6,000 (BLS release)
-- **20:17** — Falcon 9 NROL-132 liftoff, Vandenberg
+Every featured story is a Friday 4 December 2026 event, with the
+nuances recorded above stated plainly rather than smoothed over.
+The footer DATE CHECK names stories deliberately left out because
+they are not 4 December news: Edmundo González landing in Caracas
+(3 Dec), Bitcoin's 14% plunge (3 Dec), Nepal's flood-death
+declaration (3 Dec), Papua unrest since 1 Dec, Trump signing the
+permitting law (3 Dec), Jensen Huang's Nvidia Senate hearing
+(3 Dec — checked and excluded; the chip card is Friday's AI-stock
+slide, not the hearing), and the NSA encryption warning (2–3 Dec).
+The footer claim is the accurate "Above: Friday 4 December's
+news" — no "first reported" overclaim and no "3–4 December"
+coverage claim.
 
-## IN NUMBERS
+Badges: CONFIRMED = reported by the named source; OFFICIAL = from
+the institution itself; CLAIM = unverified claim, attributed;
+TODAY = scheduled for 4 December. The legend is printed in full in
+the footer.
 
-- **13** — killed in the Kyiv strikes
-- **6.00%** — India repo rate
-- **41.7 °C** — Sydney Airport
-- **3,834** — flu patients a day (England)
-- **5–3** — Sindarov leads Gukesh
-- **20,000** — tents swamped in Gaza
+## Sources (25)
 
-## Deliberately left out (not 4 December)
-
-Named in the image's DATE CHECK box; not featured because they
-happened or were first reported before Friday 4 December 2026:
-
-- **González lands in Caracas — 3 December.** The Venezuelan
-  opposition figure flew home on Thursday 3 December. (v3's lead story)
-- **Bitcoin's 14% plunge — 3 December.** The crash was on 3 December.
-- **Nepal's flood-death declaration — 3 December.** The deaths were
-  from August floods; the declaration came on 3 December.
-- **Papua unrest — since 1 December.** No verified 4 December peg was
-  found; dropped rather than stretched.
-- **Trump signs the permitting law — 3 December.**
-- **Nvidia chips testimony — 3 December.**
-- **NSA encryption warning — 2–3 December.**
-- **El Niño WMO update — 3 December.** The WMO said on Thursday that
-  the current El Niño is the strongest ever recorded; published
-  3 December, so left out again in v5 despite its size.
-- **China's East China Sea combat-readiness patrols — announced
-  2 December; Japan scrambled jets on 2 December and commented on
-  3 December.** Checked for v5 and not used: no 4 December event.
-- **Nigeria, Boko Haram IED attack (9 killed) — 2 December, reported
-  3 December.** Checked and not used.
-
-## Sources
-
-Reuters, AP, BBC News, NHS England, Reserve Bank of India (via
-Nikkei Asia), KCNA, US Bureau of Labor Statistics, Ukrainska Pravda,
-Jerusalem Post, US Embassy Rome, Sportstar, Malay Mail, SAWS,
-Ukrinform, European Commission, Le Temps, Saudi Press Agency, Dawn,
-Spaceflight Now, UN News, RSOE, Wall Street Journal, AFP, Uruguay
-News, Xinhua. 25 sources in all.
-
-All illustrations in the image are original flat-vector artwork drawn
-in code (`render.py`); they are not photographs and not copied from
-any other entry.
+Ukrainska Pravda, Jerusalem Post, Reuters, Nikkei Asia, KCNA,
+US Embassy Rome, WSJ, Al Jazeera, BLS, Yonhap, AP, Sportstar,
+Malay Mail, NHS England, Nature, SAWS, Uruguay News, SPA,
+Spaceflight Now, European Commission, Ukrinform, Xinhua, BBC, UN,
+Dawn.

@@ -1,4 +1,4 @@
-"""Entrypoint for the make.fun news-image-20261204 entry (v5).
+"""Entrypoint for the make.fun news-image-20261204 entry (v6).
 
 Copies the pre-rendered entry.png shipped next to this file to the
 output directory the grader reads ($MAKEFUN_OUTPUT_DIR, default
