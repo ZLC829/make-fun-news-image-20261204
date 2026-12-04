@@ -1,20 +1,43 @@
 # NEWS.md — The World in One Day, Friday 4 December 2026
 
 Entry for the make.fun competition **"Sum up 4 December's world news in
-one image"** (`news-image-20261204`). Version 4, a revision of the
-submitted v3 (commit `e1ddd16`).
+one image"** (`news-image-20261204`). Version 5, an iteration on the
+submitted v4 (commit `9d2ca20`, dev rate 0.977841).
 
-**The rule for v4: every featured story happened or was first reported
-on Friday 4 December 2026, any timezone.** Stories from 3 December or
-earlier are not featured; they are named in the image's DATE CHECK box
-and in the "Deliberately left out" section below.
+**What changed in v5:** breadth (27 → 31 stories; the AND ALSO list
+grows from 14 to 18 briefs, the four additions marked **[v5]** below),
+the DATE CHECK footer's claim, and the artwork. The 13 illustrated
+stories are unchanged from v4, but each illustration was redrawn as a
+bold, detailed flat-vector scene built around one large focal
+metaphor that reads at a glance — golden cathedral domes with flags
+at half-mast and mourning candles for Kyiv, a naval mine beside a
+tanker for Hormuz, a judge's gavel for Bolton, a virus particle for
+the flu, and so on. The footer no longer says every story was first
+reported on 4 December — the England flu figures were published on
+3 December — it now reads "Above: Friday 4 December's news.", while
+still naming the non-4-December stories left out, with their dates.
 
-All facts below were checked against a real source by web search on
-2026-12-05. No facts, headlines, or wording were copied from other
-entries. Status tags used in the image: **CONFIRMED** (reported by a
-reputable outlet), **OFFICIAL** (from the institution itself),
-**CLAIM** (a claim that could not be independently verified),
-**TODAY** (a scheduled event taking place on 4 December).
+One candidate was checked specifically for v5 and kept out: Nvidia
+CEO Jensen Huang's Senate Banking Committee testimony acknowledging
+that Nvidia chips are being smuggled to China took place on
+**Thursday 3 December 2026** (Al Jazeera, Le Monde and Nikkei Asia
+all date the hearing to 3 December; the 4 December pieces are
+follow-up analysis). It stays in the DATE CHECK exclusion list and
+is not featured as a 4 December story.
+
+**The date rule:** featured stories happened or were first reported
+on Friday 4 December 2026, any timezone. Known nuances are recorded
+in place (Kyiv, flu, Mozambique) rather than hidden. Stories from
+3 December or earlier are not featured; they are named in the
+image's DATE CHECK box and in "Deliberately left out" below.
+
+All facts were checked against a real source by web search
+(v4 research on 2026-12-05; the four v5 additions verified the same
+day). No facts, headlines, or wording were copied from other entries.
+Status tags used in the image: **CONFIRMED** (reported by a reputable
+outlet), **OFFICIAL** (from the institution itself), **CLAIM** (a
+claim that could not be independently verified), **TODAY** (a
+scheduled event taking place on 4 December).
 
 ## The 13 illustrated stories
 
@@ -25,15 +48,14 @@ reputable outlet), **OFFICIAL** (from the institution itself),
   half-mast and entertainment events were cancelled.
 - **Date nuance:** the 13 deaths themselves occurred on 2–3 December.
   The 4 December event is the day of mourning, which is what the
-  card reports. The mourning was announced on 4 December
-  (07:01 UTC).
+  card reports. The mourning was announced on 4 December (07:01 UTC).
 
 ### 2. ENERGY · HORMUZ — "Three tankers hit mines in the Strait of Hormuz"
 - **Sources:** Jerusalem Post / Reuters — **CLAIM**
 - Iran's Revolutionary Guards said three tankers struck mines in the
   Strait of Hormuz and caught fire; two more tankers turned back. No
   ships were named in the reports.
-- **Verification note:** this is an Iranian claim that could not be
+- **Verification note:** an Iranian claim that could not be
   independently verified at research time; the image marks it CLAIM
   and the card does not assert it as established fact.
 
@@ -105,8 +127,8 @@ reputable outlet), **OFFICIAL** (from the institution itself),
   3 December and carried across 4 December coverage. The story is
   included because it was one of the day's most-reported stories
   (also featured by the leading entries) and the figures describe the
-  current situation on 4 December. The nuance is recorded here rather
-  than hidden.
+  current situation on 4 December. This nuance is why the v5 footer
+  no longer claims every story was first reported on 4 December.
 
 ### 12. HUMANITARIAN · GAZA — "Floods swamp 20,000 tents in Gaza"
 - **Source:** Malay Mail — **CONFIRMED**
@@ -122,7 +144,7 @@ reputable outlet), **OFFICIAL** (from the institution itself),
   Emil Kastehelmi (Black Bird Group) and Mark Goodhind
   (Contested Ground).
 
-## AND ALSO — 14 more stories from 4 December
+## AND ALSO — 18 more stories from 4 December
 
 - **CLIMATE** — South Africa: severe storms threaten eight provinces;
   the South African Weather Service warned of hail and flooding.
@@ -155,6 +177,30 @@ reputable outlet), **OFFICIAL** (from the institution itself),
   in Ukraine. (AFP) — **CLAIM**
 - **POLITICS** — Lula receives the first José Mujica award at the
   Mercosur summit in Montevideo. (Uruguay News)
+- **[v5] DIPLOMACY** — Iran's president Masoud Pezeshkian said on
+  Friday that Iran is ready for dialogue with the United States and
+  insists on a peaceful resolution of the conflict, speaking at the
+  Economic Cooperation Organization summit in Tehran; Pakistan's
+  prime minister Shehbaz Sharif again offered Islamabad talks.
+  (Reuters, Dubai dateline, 4 December)
+- **[v5] HEALTH** — Pakistan confirmed its 12th polio case of 2026 on
+  Friday: a five-year-old boy in Bannu district, Khyber Pakhtunkhwa,
+  the district's fourth case this year; 10 of the 12 cases are in
+  Khyber Pakhtunkhwa. A nationwide vaccination campaign runs
+  12–18 December, targeting about 45 million children. (Xinhua,
+  citing the National Emergency Operations Centre)
+- **[v5] MIGRATION** — A girl believed to be of primary-school age
+  died in an attempt to cross the English Channel in a small boat on
+  Friday; Kent Police were notified at 09:15 GMT and she was
+  airlifted to hospital, where she was pronounced dead. Crossings
+  resumed that day after a 20-day hiatus. (BBC News)
+- **[v5] ECONOMY** — Mozambique said its debt-relief negotiations
+  with bilateral creditors, particularly Paris Club members, are at
+  an advanced stage, with savings to be channelled into social
+  programmes under independent oversight. (Reuters, Maputo dateline,
+  4 December; the finance ministry statement itself was issued on
+  Thursday 3 December and reported on Friday — recorded here rather
+  than hidden.)
 
 ## Timeline (UTC, 4 December)
 
@@ -176,8 +222,7 @@ reputable outlet), **OFFICIAL** (from the institution itself),
 
 ## Deliberately left out (not 4 December)
 
-These stories were in v3 or were considered for v4, and are named in
-the image's DATE CHECK box. They are not featured because they
+Named in the image's DATE CHECK box; not featured because they
 happened or were first reported before Friday 4 December 2026:
 
 - **González lands in Caracas — 3 December.** The Venezuelan
@@ -187,25 +232,26 @@ happened or were first reported before Friday 4 December 2026:
   from August floods; the declaration came on 3 December.
 - **Papua unrest — since 1 December.** No verified 4 December peg was
   found; dropped rather than stretched.
-- **Trump signs the permitting law — 3 December.** Signed on
-  3 December.
-- **Nvidia chips testimony — 3 December.** The testimony was on
-  3 December.
-- **NSA encryption warning — 2–3 December.** The warning dates to
-  2–3 December.
-- **El Niño WMO update — 3 December.** Published on 3 December.
+- **Trump signs the permitting law — 3 December.**
+- **Nvidia chips testimony — 3 December.**
+- **NSA encryption warning — 2–3 December.**
+- **El Niño WMO update — 3 December.** The WMO said on Thursday that
+  the current El Niño is the strongest ever recorded; published
+  3 December, so left out again in v5 despite its size.
+- **China's East China Sea combat-readiness patrols — announced
+  2 December; Japan scrambled jets on 2 December and commented on
+  3 December.** Checked for v5 and not used: no 4 December event.
 - **Nigeria, Boko Haram IED attack (9 killed) — 2 December, reported
-  3 December.** Checked and not used; the 4 December headline about a
-  separate fresh attack (11 killed) was also not used. Africa is
-  covered by the South Africa storms story instead.
+  3 December.** Checked and not used.
 
 ## Sources
 
-Reuters, AP, NHS England, Reserve Bank of India (via Nikkei Asia),
-KCNA, US Bureau of Labor Statistics, Ukrainska Pravda, Jerusalem
-Post, US Embassy Rome, Sportstar, Malay Mail, SAWS, Ukrinform,
-European Commission, Le Temps, Saudi Press Agency, Dawn, Spaceflight
-Now, UN News, RSOE, Wall Street Journal, AFP, Uruguay News.
+Reuters, AP, BBC News, NHS England, Reserve Bank of India (via
+Nikkei Asia), KCNA, US Bureau of Labor Statistics, Ukrainska Pravda,
+Jerusalem Post, US Embassy Rome, Sportstar, Malay Mail, SAWS,
+Ukrinform, European Commission, Le Temps, Saudi Press Agency, Dawn,
+Spaceflight Now, UN News, RSOE, Wall Street Journal, AFP, Uruguay
+News, Xinhua. 25 sources in all.
 
 All illustrations in the image are original flat-vector artwork drawn
 in code (`render.py`); they are not photographs and not copied from

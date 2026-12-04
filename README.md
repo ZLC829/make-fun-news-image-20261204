@@ -8,25 +8,47 @@ An entry for the make.fun competition "Sum up 4 December's world news
 in one image" (news-image-20261204). One 1024×1024 PNG that sums up
 the day's world news as a newspaper front page.
 
-Version 4 is a revision of the submitted v3. It fixes two things the
-v3 comparison against the leading entries showed:
+Version 5 iterates on the submitted v4 (dev rate 0.977841). The
+13 illustrated stories are unchanged; four things change:
 
-1. **Date discipline.** Every featured story happened or was first
-   reported on Friday 4 December 2026. The v3 lead (González flying
-   home, 3 December), Bitcoin's crash (3 December), Nepal's
-   flood-death declaration (August floods, declared 3 December), the
-   Papua unrest (since 1 December), and other pre-4-December stories
-   are out. The image's DATE CHECK box now names the excluded
-   stories with their dates instead of claiming "3–4 December"
-   coverage.
-2. **Story selection.** The 13 illustrated stories are the day's
-   consensus biggest stories, each verified against a real source:
-   Kyiv's day of mourning, the Hormuz mine claim, India's rate hike
-   to 6.00%, Kim's return from China, Italy's general strike,
-   Sydney's 41.7 °C heatwave, the US jobs report, Bolton's
-   sentencing, the World Chess Championship Game 9, the Woolworths
-   court ruling, England's record flu admissions, Gaza's floods, and
-   Russia's military build-up near Finland.
+1. **Breadth.** 27 → 31 stories. The AND ALSO list grows from 14 to
+   18 briefs, adding four verified 4 December stories spread across
+   regions and fields: Iran's president saying Tehran is ready for
+   dialogue with the US (Reuters), Pakistan's 12th polio case of
+   2026 (Xinhua), a girl's death in a Channel small-boat crossing
+   (BBC), and Mozambique's Paris Club debt-relief talks reaching an
+   advanced stage (Reuters).
+2. **Illustrations.** Every card's artwork was redrawn as a bold,
+   detailed flat-vector scene built around one large focal metaphor
+   that reads at a glance: golden cathedral domes with flags at
+   half-mast and mourning candles (Kyiv), a naval mine beside a
+   tanker (Hormuz), a central bank with a rising arrow and a percent
+   badge (India), a special train (Kim), picket signs before a halted
+   train (Italy), a blazing sun and a thermometer at 41.7 (Sydney), a
+   plunging chart arrow (US payrolls), a judge's gavel (Bolton), king
+   versus queen on a chessboard, a crossed-out price tag and shopping
+   basket (Woolworths), a virus particle by a hospital (flu), tents
+   in floodwater (Gaza), and a border fence and watchtower
+   (Russia–Finland). Richer colour, gradient skies, shading and
+   detail throughout; the small cards' picture boxes grew taller to
+   give the scenes room.
+3. **Footer claim.** v4's DATE CHECK box said every story happened or
+   was first reported on 4 December. The England flu figures were
+   published on 3 December, so that overclaimed. The footer now
+   reads "Above: Friday 4 December's news." and still names the
+   non-4-December stories left out, with their dates. (Checked for
+   v5: Jensen Huang's Nvidia testimony was Thursday 3 December, so
+   it stays in that exclusion list — see NEWS.md.)
+4. **Legibility.** Card, map and brief spacing rebalanced so the
+   extra briefs and taller pictures fit cleanly at small size with
+   nothing cut off or overlapping.
+
+The date discipline and story selection are v4's: every featured
+story happened or was first reported on Friday 4 December 2026 (two
+recorded nuances: Kyiv's 13 deaths were 2–3 December and the
+4 December event is the day of mourning; the flu figures were
+published 3 December and carried in 4 December coverage — see
+NEWS.md).
 
 ## What is in the image
 
@@ -39,14 +61,14 @@ v3 comparison against the leading entries showed:
   sentencing, the chess championship, the Woolworths ruling,
   England's flu, Gaza's floods, Russia's build-up near Finland).
   Each card has its own flat-vector illustration, a headline, a
-  short summary, a "WHY IT MATTERS" line, and its source with a
+  short summary, a "Why it matters" line, and its source with a
   status tag.
 - A simplified world map with 13 numbered pins (WHERE IT HAPPENED).
-- An AND ALSO list with 14 further stories, one line each.
+- An AND ALSO list with 18 further stories, one line each.
 - A DATE CHECK box naming the stories left out because they are not
   from 4 December, with their dates.
 
-27 stories in total, from 15+ sources, across 6 continents.
+31 stories in total, from 25 sources, across 6 continents.
 
 ## How it is built
 
@@ -60,10 +82,7 @@ v3 comparison against the leading entries showed:
   deterministic: same inputs, same bytes out.
 - `NEWS.md` — the verified facts behind every story, with sources,
   statuses (CONFIRMED / OFFICIAL / CLAIM / TODAY), the items
-  deliberately left out, and the two date nuances (Kyiv's deaths
-  were 2–3 December, the mourning day is 4 December; the flu
-  figures were published 3 December and carried in 4 December
-  coverage).
+  deliberately left out, and the recorded date nuances.
 - `entry.png` — the finished 1024×1024 image (under 1 MiB).
 
 ## Accuracy notes
