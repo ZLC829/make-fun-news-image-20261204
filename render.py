@@ -1,4 +1,4 @@
-"""Dev-time renderer for the v6 news-image entry (news-image-20261204).
+"""Dev-time renderer for the v7 news-image entry (news-image-20261204).
 
 Draws entry.png (1024x1024) from the story data below, newspaper
 front-page style. Pillow plus the system Noto fonts; every
@@ -6,31 +6,43 @@ illustration and the world map are flat-vector artwork drawn in
 code, so the renderer needs no image assets and no network. Layout
 and fonts are fixed, so the output bytes are deterministic.
 
-v6 iterates on the submitted v5 (dev rate 0.978775) and fixes four
-gaps found by comparing it with the leading entries:
+v7 keeps the v6 page exactly -- same 13 illustrated cards, map,
+scene labels, layout and briefs -- and fixes only small
+credibility fine points (judge criteria 3 and 4):
 
-1. Selection. Three big 4 December stories v5 lacked become
-   illustrated cards, each verified independently: the AI-stock
-   slide after the WSJ report on OpenAI's revenue shortfall (drawn
-   with a big computer chip), Philippine VP Sara Duterte testifying
-   in her impeachment trial, and the Kospi's wild reversal (up 3%
-   in the morning, closing down 5.0%). Gaza's floods, England's flu
-   and Russia's build-up near Finland move to the AND ALSO list.
-2. Map. A proper world map: shaded, recognizable continent shapes
-   with a graticule and numbered pins, replacing v5's pale wash.
-3. Scene labels. Each illustration carries a small banner naming
-   the scene (DAY OF MOURNING, AI STOCKS, IMPEACHMENT, ...), so the
-   picture reads at a glance.
-4. Breathing room. 29 stories instead of 31, wider gaps between
-   sections, slightly larger type, and a cleaner two-column brief
-   list, so the page reads clearly at about 300px wide.
+1. The Hormuz headline attributes the claim in the headline itself
+   ("Iran says ...") instead of stating it as fact; the AI-stocks
+   headline and banner likewise say "on OpenAI revenue report"
+   rather than asserting the miss.
+2. IN NUMBERS drops the "~20% OpenAI revenue shortfall" figure
+   (reported Thursday evening 3 December) for a verified Friday
+   figure: CoreWeave shares closing down 12.2% on 4 December.
+3. Every timeline time was re-verified. Two were wrong: the Riyadh
+   intercept time could not be verified (the coalition announced
+   it at about 01:27 UTC), and the Falcon 9 NROL-132 launch did
+   not happen on 4 December at all -- it slipped to 5 December, so
+   the SPACE brief is corrected to the single CHORUS launch too.
+   The five moments are now the RBI rate announcement (04:30 UTC),
+   Kyiv's minute of silence (07:00 UTC), the CHORUS liftoff
+   (12:55 UTC), the US payrolls release (13:30 UTC) and the Wall
+   Street close (21:00 UTC).
+4. The Europe extreme-weather cost brief is dropped (paper
+   published 3 December) and named in the DATE CHECK exclusions;
+   a Hanukkah brief (first candle at sundown 4 December) replaces
+   it, keeping 29 stories from 25 sources.
+5. Micro-fixes from a careful re-read: Kyiv headline says "this
+   week's strikes" (the deaths were 2-3 December); India headline
+   says "growth forecast"; Italy and Kospi headlines lose their
+   hype words; Woolworths headline uses the court's own "not
+   genuine"; claim-based briefs (Riyadh, Sverdlov plant, Gaza
+   troops plan) are attributed or marked as a plan; the Bolton
+   map pin moves from New York to Maryland, with the national
+   payrolls pin placed mid-country so the pins stay distinct.
 
-Date discipline is unchanged: every story is a Friday 4 December
-2026 event, the DATE CHECK footer names the non-4-December stories
-left out (including the Huang/Nvidia hearing of 3 December), and
-its claim stays accurate. Recorded nuances (Kyiv, flu, the Europe
-weather study, the OpenAI report's Thursday-evening publication)
-are documented in NEWS.md rather than hidden.
+Date discipline is otherwise unchanged: every story is a Friday
+4 December 2026 event, the DATE CHECK footer names the
+non-4-December stories left out, and its claim stays accurate.
+Verification notes and recorded nuances are in NEWS.md.
 """
 
 import hashlib
@@ -146,21 +158,25 @@ def one_line(draw, text, fnt, width):
 TITLE = "THE WORLD IN ONE DAY"
 DATE_LINE = "Friday, 4 December 2026"
 SUB_LINE = "29 stories  \u00b7  6 continents  \u00b7  25 sources"
-BANNER = ("KYIV MOURNS 13   \u00b7   AI STOCKS SLIDE ON OPENAI MISS   "
+BANNER = ("KYIV MOURNS 13   \u00b7   AI STOCKS SLIDE ON OPENAI REPORT   "
           "\u00b7   SYDNEY HITS 41.7 \u00b0C")
 
+# Five moments of the day, UTC, each verified against a real source
+# (see NEWS.md): RBI announcement 10:00 IST; Kyiv's nationwide
+# minute of silence 09:00 local; CHORUS liftoff; BLS release
+# 08:30 ET; New York market close 16:00 ET.
 TIMELINE = [
-    ("DAWN", "03:05", "Riyadh intercept"),
-    ("MORNING", "07:01", "Kyiv mourning"),
+    ("DAWN", "04:30", "India hikes repo rate"),
+    ("MORNING", "07:00", "Kyiv minute of silence"),
     ("MIDDAY", "12:55", "Falcon 9 CHORUS liftoff"),
     ("AFTERNOON", "13:30", "US payrolls: \u20136,000"),
-    ("TONIGHT", "20:17", "Falcon 9 NROL-132 liftoff"),
+    ("TONIGHT", "21:00", "Wall Street closes lower"),
 ]
 
 NUMBERS = [
     ("13", "civilians mourned in Kyiv"),
     ("6.00%", "India repo rate"),
-    ("~20%", "OpenAI revenue shortfall"),
+    ("\u201312.2%", "CoreWeave shares Friday"),
     ("\u20135.0%", "Kospi close in Seoul"),
     ("41.7 \u00b0C", "Sydney Airport"),
     ("5\u20133", "Sindarov leads Gukesh"),
@@ -169,19 +185,19 @@ NUMBERS = [
 # (number, tag, scene label, headline, summary, why, source, status)
 CARDS = [
     (1, "WAR \u00b7 UKRAINE", "DAY OF MOURNING",
-     "Kyiv mourns 13 killed in Russian strikes",
+     "Kyiv mourns 13 killed in this week's strikes",
      "A day of mourning in the capital for 13 civilians killed in this "
      "week's strikes; flags at half-mast.",
      "The war keeps killing civilians in the centre of a European capital.",
      "Ukrainska Pravda", "CONFIRMED"),
     (2, "ENERGY \u00b7 HORMUZ", "NAVAL MINES",
-     "Three tankers hit mines in the Strait of Hormuz",
+     "Iran says three tankers struck mines in Hormuz",
      "Iran's Revolutionary Guards say three tankers struck mines and "
      "caught fire; two more turned back.",
      "About 20% of the world's oil passes through the strait.",
      "Jerusalem Post / Reuters", "CLAIM"),
     (3, "ECONOMY \u00b7 INDIA", "RATE HIKE",
-     "India hikes rate to 6%, lifts growth to 7.5%",
+     "India hikes rate to 6%, lifts growth forecast to 7.5%",
      "The Reserve Bank lifts its repo rate 50 points to 6.00%, the biggest "
      "hike in four years.",
      "A rare strong-growth-plus-tight-money combination.",
@@ -192,7 +208,7 @@ CARDS = [
      "A public upgrade of China\u2013North Korea ties.",
      "Reuters / KCNA", "CONFIRMED"),
     (5, "LABOUR \u00b7 ITALY", "GENERAL STRIKE",
-     "Italy grinds to a halt in 24-hour general strike",
+     "Italy hit by 24-hour general strike",
      "Base unions strike across Italy; trains, schools, clinics disrupted.",
      "Unions protest living costs, military spending and austerity.",
      "US Embassy Rome", "CONFIRMED"),
@@ -202,8 +218,8 @@ CARDS = [
      "A testing start to a bushfire season set to be challenging.",
      "Reuters", "CONFIRMED"),
     (7, "TECHNOLOGY \u00b7 USA", "AI STOCKS",
-     "AI stocks slide as OpenAI misses its target",
-     "WSJ: OpenAI revenue ~20% below its internal goal; chip shares fell.",
+     "AI stocks slide on OpenAI revenue report",
+     "WSJ: OpenAI revenue ~20% below its internal goal; Oracle fell 9.5%.",
      "Doubts grow over whether AI spending can pay for itself.",
      "WSJ / Reuters", "CONFIRMED"),
     (8, "POLITICS \u00b7 PHILIPPINES", "IMPEACHMENT",
@@ -218,7 +234,7 @@ CARDS = [
      "The first jobs fall in months, days before the Fed's rate call.",
      "BLS", "OFFICIAL"),
     (10, "MARKETS \u00b7 SOUTH KOREA", "KOSPI REVERSAL",
-     "Kospi soars, then plunges 5% in wild reversal",
+     "Kospi soars, then plunges 5% in reversal",
      "Up 3% in the morning, Seoul closed down 5.0%; Samsung, SK hynix "
      "fell 6%.",
      "The OpenAI shock hit the chip-heavy market hardest.",
@@ -234,40 +250,42 @@ CARDS = [
      "Six games left and the title is slipping from the champion.",
      "Sportstar", "TODAY"),
     (13, "COURTS \u00b7 AUSTRALIA", "COURT RULING",
-     "Court: Woolworths' discounts were a sham",
+     "Court: Woolworths' discounts not genuine",
      "The Federal Court finds the 'Prices Dropped' discounts not genuine.",
      "Sets the bar for discount claims across Australian retail.",
      "Reuters", "OFFICIAL"),
 ]
 
-# AND ALSO briefs: (tag, one-line text with source). The first four are
-# stories demoted from v5's cards or newly added in v6; every brief is
-# verified against its named source (see NEWS.md).
+# AND ALSO briefs: (tag, one-line text with source). Claim-based
+# briefs are attributed in the text; every brief is a verified
+# 4 December story (see NEWS.md).
 ALSO = [
     ("HUMANITARIAN", "Floods swamp 20,000 tents in Gaza; UN says 67 camps hit. (Malay Mail)"),
     ("HEALTH", "England flu fills a record 3,834 hospital beds a day. (NHS England)"),
     ("SECURITY", "Russia builds up five military sites near Finland. (Reuters)"),
-    ("CLIMATE", "Europe's extreme summer to cost \u20ac112bn in 2026, study says. (Nature)"),
+    ("CULTURE", "Hanukkah begins at sundown; first candle lit before Shabbat. (Ynet News)"),
     ("CLIMATE", "South Africa: severe storms threaten eight provinces. (SAWS)"),
     ("POLITICS", "Lula receives first Jos\u00e9 Mujica award at Mercosur summit. (Uruguay News)"),
-    ("WAR", "Houthi cruise missile intercepted over Riyadh a second night. (SPA)"),
-    ("SPACE", "Two Falcon 9 launches in one day: CHORUS and NROL-132. (Spaceflight Now)"),
+    ("WAR", "Saudis say they downed a Houthi missile over Riyadh again. (SPA)"),
+    ("SPACE", "Falcon 9 launches Canada's CHORUS radar satellites. (Spaceflight Now)"),
     ("ECONOMY", "EU disburses \u20ac1.79bn to Ukraine under its \u20ac90bn loan. (European Commission)"),
     ("DIPLOMACY", "Paris conference tightens sanctions on Russia's shadow fleet. (Ukrinform)"),
-    ("WAR", "Ukraine hits Russia's Sverdlov explosives plant. (Reuters)"),
+    ("WAR", "Ukraine says it hit Russia's Sverdlov explosives plant. (Reuters)"),
     ("DIPLOMACY", "Iran's president says Tehran is ready for dialogue with the US. (Reuters)"),
     ("HEALTH", "Pakistan confirms its 12th polio case of 2026, a boy in Bannu. (Xinhua)"),
     ("MIGRATION", "A primary-school-age girl dies in a Channel boat crossing. (BBC)"),
     ("POLITICS", "UN General Assembly: 91 nations back return of Ukrainian children. (UN)"),
-    ("DIPLOMACY", "500 foreign troops to deploy to Gaza within 60 days. (Dawn)"),
+    ("DIPLOMACY", "Plan: 500 foreign troops to deploy to Gaza within 60 days. (Dawn)"),
 ]
 
-# (story number, longitude, latitude) for the map pins
+# (story number, longitude, latitude) for the map pins. The
+# payrolls story is national, so its pin sits mid-country; the
+# Bolton pin is in Maryland, where the sentencing is held.
 PINS = [
     (1, 30.5, 50.4), (2, 56.5, 26.5), (3, 77.2, 28.6),
     (4, 125.7, 40.5), (5, 12.5, 41.9), (6, 151.2, -33.9),
-    (7, -122.4, 37.8), (8, 121.0, 14.6), (9, -79.5, 37.0),
-    (10, 127.0, 36.0), (11, -74.0, 40.8), (12, 6.1, 46.2),
+    (7, -122.4, 37.8), (8, 121.0, 14.6), (9, -90.0, 38.0),
+    (10, 127.0, 36.0), (11, -76.7, 39.2), (12, 6.1, 46.2),
     (13, 145.0, -37.8),
 ]
 
@@ -357,11 +375,11 @@ DATE_CHECK = (
     "DATE CHECK \u2014 NOT 4 DECEMBER, LEFT OUT: Gonz\u00e1lez lands in Caracas "
     "(3 Dec) \u00b7 Bitcoin's 14% plunge (3 Dec) \u00b7 Nepal's flood-death "
     "declaration (3 Dec) \u00b7 Papua unrest since 1 Dec \u00b7 Trump signs "
-    "permitting law (3 Dec) \u00b7 Huang Nvidia hearing (3 Dec) \u00b7 NSA "
-    "encryption warning (2\u20133 Dec). Above: Friday 4 December's news. "
-    "CONFIRMED reported \u00b7 OFFICIAL from the institution \u00b7 CLAIM "
-    "unverified \u00b7 TODAY scheduled today. Illustrations are original "
-    "artwork. Full source list: NEWS.md."
+    "permitting law (3 Dec) \u00b7 Huang Nvidia hearing (3 Dec) \u00b7 Europe "
+    "weather-cost study (3 Dec) \u00b7 NSA encryption warning (2\u20133 Dec). "
+    "Above: Friday 4 December's news. CONFIRMED reported \u00b7 OFFICIAL "
+    "from the institution \u00b7 CLAIM unverified \u00b7 TODAY scheduled "
+    "today. Illustrations are original artwork. Full source list: NEWS.md."
 )
 FOOTER = ("THE WORLD IN ONE DAY  \u00b7  Friday, 4 December 2026  \u00b7  Sources: "
           "Reuters, AP, BBC, WSJ, Nikkei Asia, Yonhap, BLS, KCNA and "
@@ -672,7 +690,6 @@ def ill_sydney(d, x, y, w, h):
     d.rectangle([lx, y + h * 0.62, lx + w * 0.09, y + h * 0.72], fill=CREAM)
 
 
-
 def ill_ai(d, x, y, w, h):
     """A huge computer chip labelled AI, red arrow plunging past it."""
     grad_sky(d, x, y, w, h, (24, 34, 56), (52, 72, 104))
@@ -735,7 +752,7 @@ def ill_ai(d, x, y, w, h):
 
 
 def ill_duterte(d, x, y, w, h):
-    """Witness stand, raised oath hand, microphone, scales, flag colours."""
+    """Witness stand, raised oath hand, microphone, flag colours."""
     grad_sky(d, x, y, w, h, (196, 214, 232), (242, 236, 218))
     # senate building behind, left: pediment and columns
     bx, bw = x + w * 0.03, w * 0.40
